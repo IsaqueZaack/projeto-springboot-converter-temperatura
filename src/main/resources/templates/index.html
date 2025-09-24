@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.w3.org/1999/xhtml"> <!--/*ou http://www.thymeleaf.org*/-->
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <form th:action="@{/converterCelsius}" method="post">
+        <label>Temperatura °C</label>
+        <input type="text" name="celsius" placeholder="Informe a temperatura em Celsius Ex: 12.5" required>
+        <button type="submit">Converter</button>
+    </form>
+    <p th:if="${fahrenheit != null}">
+        <h1>
+            <strong th:text="${celsius} + '°C = ' + ${fahrenheit} + '°F'"></strong>
+        </h1>
+    </p>
+</body>
+</html>
